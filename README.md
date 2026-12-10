@@ -1,58 +1,55 @@
-# 12V to 5V Buck SMPS PCB Design (LM2596)
+# 12V-to-5V DC-DC Buck Converter (SMPS) — Custom 2-Layer PCB Design
 
-A custom 2-layer 12V-to-5V step-down (buck) Switching Mode Power Supply (SMPS) PCB designed in **Altium Designer**, built around the **LM2596** monolithic switching regulator.
-
----
-
-## Technical Specifications
-
-| Parameter | Specification |
-| :--- | :--- |
-| **Topology** | Step-Down (Buck) Switching Regulator |
-| **Regulator IC** | LM2596 (150 kHz Fixed-Frequency Oscillator) |
-| **Input Voltage ($V_{in}$)** | 12V DC |
-| **Output Voltage ($V_{out}$)** | 5V DC |
-| **Output Current Capability** | Up to 3A |
-| **PCB Layer Stackup** | 2-Layer (Top & Bottom Copper) |
-| **EDA Software** | Altium Designer |
+A complete two-layer printed circuit board (PCB) project designed in **Altium Designer** for a **12V-to-5V step-down (Buck) switching power supply**. The repository includes the master Altium project file, schematic diagram, two-layer PCB layout, custom schematic symbol library, and 2D/3D hardware renders.
 
 ---
 
-## Circuit & Board Previews
+## Design Status
 
-### Schematic
-![Schematic](buck-schematic.png)
-
-### 3D PCB View
-![3D PCB View](pcb-3d.png)
-
-### 2D PCB Layout
-![2D PCB Layout](pcb-2d.png)
-
----
-
-## PCB Design & Layout Highlights
-
-* **Switching Loop Optimization:** Input decoupling capacitors, the freewheeling Schottky diode, and the power inductor are placed close to the LM2596 pins to minimize high-$di/dt$ switching loop area and reduce electromagnetic interference (EMI).
-* **Polygon Pours & Grounding:** Dedicated copper polygon pours (`GND`) are implemented to ensure a low-impedance current return path and improve heat dissipation from the regulator package.
-* **Via Stitching:** Ground via stitching connects the top and bottom copper pours to minimize ground impedance and enhance thermal performance.
-* **Custom Design Rules:** Configured track width constraints for high-current power nets alongside custom clearance rules for polygon pours and silkscreen layers.
+* **Verification:** Passes all **Altium Designer Design Rule Checks (DRC)** with zero clearance, silkscreen, or un-routed net errors.
+* **Fabrication Stage:** **Design-only prototype (not yet fabricated or bench-tested).** Physical assembly, output voltage ripple measurements, and thermal/load testing remain pending prior to manufacturing.
 
 ---
 
 ## Repository Structure
 
 ```text
-12v-to-5v-buck-converter-lm2596/
-├── buck_smpsdevresi.PrjPcb   # Altium Designer project file
-├── Sheet1_buck.SchDoc        # Main buck converter schematic
-├── buck_smpsdevresi.PcbDoc   # 2-layer PCB layout file
-├── Schlib1_buck.SchLib       # Custom schematic component library
-├── buck-schematic.png        # Circuit schematic capture
-├── pcb-2d.png                # 2D PCB layout render
-├── pcb-3d.png                # 3D PCB board render
-└── README.md                 # Project documentation
+buck-converter-12v-to-5v-pcb/
+├── buck_smpsdevresi.PrjPcb     # Master Altium Designer PCB project file
+├── Sheet1_buck.SchDoc          # Complete Altium schematic diagram
+├── buck_smpsdevresi.PcbDoc     # Two-layer PCB layout, polygon pours & via stitching
+├── Schlib1_buck.SchLib         # Custom Altium schematic symbol library
+├── buck-schematic.png          # Schematic capture render
+├── pcb-2d.png                  # 2D top/bottom copper & silkscreen layout view
+├── pcb-3d.png                  # 3D mechanical & component placement render
+└── README.md                   # Project documentation
 ```
+
+---
+
+## Hardware & Power Electronics Highlights
+
+* **Switching Topology:** 12V DC input to regulated 5V DC step-down switching converter featuring input/output bulk and ceramic decoupling capacitors, power inductor, catch diode, and feedback network.
+* **Custom Component Library:** Created dedicated schematic symbols (`Schlib1_buck.SchLib`) with verified pin mappings and embedded PCB footprints.
+* **2-Layer PCB Layout & EMI Considerations:** Designed with minimized high-frequency switching loop area, wide power traces, solid ground polygon pours, and via stitching for low-impedance return paths and thermal dissipation.
+
+---
+
+## Schematic & PCB Renders
+
+### Schematic Capture
+![Buck Converter Schematic](buck-schematic.png)
+
+### 2D & 3D Board Layout
+![2D PCB Layout](pcb-2d.png)
+
+![3D PCB Render](pcb-3d.png)
+
+---
+
+## Design Tools
+
+* **ECAD Software:** Altium Designer (Project Hierarchy, Schematic Capture, 2-Layer PCB Layout, Custom Libraries, DRC)
 
 ---
 
