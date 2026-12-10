@@ -52,3 +52,12 @@ A custom 2-layer 12V-to-5V step-down (buck) Switching Mode Power Supply (SMPS) P
 ├── pcb-2d.png                # 2D PCB layout render
 ├── pcb-3d.png                # 3D PCB board render
 └── README.md                 # Project documentation
+```
+
+---
+
+## Author
+
+**Mehmet Tosun**  
+Electronics and Communications Engineering — Yıldız Technical University  
+[LinkedIn](https://www.linkedin.com/in/mehmet-tosun-850849379)
